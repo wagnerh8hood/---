@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Для моей любимой ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+</head>
+<body>
+    <!-- Анимированные частицы -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="background-decor">
+        <div class="blur-circle blur-circle-1"></div>
+        <div class="blur-circle blur-circle-2"></div>
+        <div class="blur-circle blur-circle-3"></div>
+        <div class="blur-circle blur-circle-4"></div>
+        <div class="blur-circle blur-circle-5"></div>
+    </div>
+
+    <main class="container">
+        <!-- ШАПКА С АНИМАЦИЕЙ -->
+        <header class="header glass-header">
+            <div class="header-content">
+                <p class="overline">✨ Для самой красивой девушки на свете ✨</p>
+                <h1 class="glitch" data-text="Этот сайт —">Этот сайт —<br><span class="gradient-text">мой подарок для тебя</span></h1>
+                <p class="subtitle">Нажимай на кнопки, улыбайся, слушай признания и забирай свой главный подарок 💋</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-bubble">
+                    <span class="stat-icon">❤️</span>
+                    <span class="stat-value" id="daysTogether">0</span>
+                    <span class="stat-label">дней вместе</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ОСНОВНАЯ СЕТКА -->
+        <div class="grid">
+            <!-- 1. КОМПЛИМЕНТЫ (ПРЕМИУМ) -->
+            <div class="card glass-card premium-card">
+                <div class="card-badge">✨ Ежедневный</div>
+                <h2>💌 Комплименты</h2>
+                <p class="card-subtitle">Каждый клик — новое признание</p>
+                <button id="complimentBtn" class="primary-btn glow-btn">
+                    <span>Получить комплимент</span>
+                    <span class="btn-icon">✨</span>
+                </button>
+                <div id="complimentResult" class="result-box glass-result">
+                    <p class="placeholder-text">Нажми на кнопку, чтобы услышать что-то приятное...</p>
+                </div>
+            </div>
+
+            <!-- 2. ВИДЕО-МОМЕНТ -->
+            <div class="card glass-card">
+                <h2>🎬 Наш момент</h2>
+                <p class="card-subtitle">Кадр, который напоминает мне нас</p>
+                <button id="clipBtn" class="secondary-btn">
+                    <span class="btn-icon">🎥</span>
+                    <span>Показать момент</span>
+                </button>
+                <div id="clipResult" class="result-box video-box glass-result">
+                    <p class="placeholder-text">Нажми на кнопку, чтобы увидеть</p>
+                </div>
+            </div>
+
+            <!-- 3. ❤️ ТАЙМЕР ЛЮБВИ -->
+            <div class="card glass-card timer-card">
+                <h2>⏰ Мы вместе</h2>
+                <p class="card-subtitle">Каждая секунда с тобой — бесценна</p>
+                <div id="loveTimer" class="timer-container">
+                    <div class="timer-digits">
+                        <span class="timer-heart">❤️</span>
+                        <span class="timer-text">Загружаем время...</span>
+                    </div>
+                    <div class="timer-progress">
+                        <div class="timer-progress-bar" id="timerProgressBar"></div>
+                    </div>
+                </div>
+                <p class="small muted">С 8 декабря 2024, 22:30</p>
+            </div>
+
+            <!-- 4. 🌸 ВИРТУАЛЬНЫЙ БУКЕТ -->
+            <div class="card glass-card garden-card">
+                <h2>🌸 Виртуальный букет</h2>
+                <p class="card-subtitle">Поливай цветы 1 раз в день 💧</p>
+                
+                <div class="garden-container">
+                    <div class="flower-status" id="flowerStatus">
+                        <span class="status-icon">🌱</span>
+                        <span class="status-text">Сегодня можно поливать!</span>
+                    </div>
+                    
+                    <div id="flowerGarden" class="flower-garden">
+                        <span class="flower bud">🌱</span>
+                        <span class="flower bud">🌱</span>
+                        <span class="flower bud">🌱</span>
+                        <span class="flower bud">🌱</span>
+                        <span class="flower bud">🌱</span>
+                    </div>
+                    
+                    <div class="water-level-container">
+                        <div class="water-level-label">
+                            <span>💧 Прогресс</span>
+                            <span id="flowerCount">0/5</span>
+                        </div>
+                        <div class="water-level-bar">
+                            <div id="waterLevelFill" class="water-level-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="garden-actions">
+                        <button id="waterFlowersBtn" class="primary-btn garden-btn">
+                            <span class="btn-icon">💧</span>
+                            <span>Полить цветы</span>
+                        </button>
+                        <button id="resetGardenBtn" class="secondary-btn garden-btn">
+                            <span class="btn-icon">🌱</span>
+                            <span>Пересадить</span>
+                        </button>
+                    </div>
+                    
+                    <div id="flowerMessage" class="flower-message"></div>
+                    <div id="lastWateredInfo" class="small muted"></div>
+                </div>
+            </div>
+
+            <!-- 5. 📸 ЛИЧНАЯ ГАЛЕРЕЯ -->
+            <div class="card glass-card gallery-card">
+                <h2>📸 Наши моменты</h2>
+                <p class="card-subtitle">Самые тёплые воспоминания</p>
+                
+                <div class="gallery-container">
+                    <div class="gallery-slider">
+                        <div class="gallery-track" id="galleryTrack"><!-- заполняется из script.js --></div>
+                    </div>
+                    <div class="gallery-controls">
+                        <button id="galleryPrevBtn" class="gallery-btn" aria-label="Предыдущее">←</button>
+                        <div class="gallery-dots" id="galleryDots"></div>
+                        <button id="galleryNextBtn" class="gallery-btn" aria-label="Следующее">→</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. ВИШЛИСТ (ИСПРАВЛЕННЫЙ) -->
+            <div class="card glass-card wishlist-card">
+                <h2>🎁 Вишлист желаний</h2>
+                <p class="card-subtitle">Добавляй то, что хочешь получить</p>
+                
+                <div class="wish-form glass-form">
+                    <div class="form-group">
+                        <label class="form-label">✏️ Название <span class="optional">(обязательно)</span></label>
+                        <div class="input-wrapper">
+                            <input type="text" id="wishTitleInput" class="form-input" placeholder="Например: парфюм Chanel">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">🔗 Ссылка <span class="optional">(необязательно)</span></label>
+                        <div class="input-wrapper">
+                            <input type="text" id="wishUrlInput" class="form-input" placeholder="https://...">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label class="form-label">🏷️ Категория</label>
+                            <select id="wishCategorySelect" class="form-select">
+                                <option value="clothes">👕 Одежда</option>
+                                <option value="shoes">👠 Обувь</option>
+                                <option value="cosmetics">💄 Косметика</option>
+                                <option value="jewelry">💍 Украшения</option>
+                                <option value="tech">📱 Техника</option>
+                                <option value="other">✨ Другое</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group half">
+                            <label class="form-label">🔥 Приоритет</label>
+                            <div class="priority-selector">
+                                <label class="priority-option">
+                                    <input type="radio" name="priority" value="high">
+                                    <span class="priority-label high">🔥</span>
+                                </label>
+                                <label class="priority-option">
+                                    <input type="radio" name="priority" value="medium" checked>
+                                    <span class="priority-label medium">💖</span>
+                                </label>
+                                <label class="priority-option">
+                                    <input type="radio" name="priority" value="low">
+                                    <span class="priority-label low">💭</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">📝 Заметки <span class="optional">(необязательно)</span></label>
+                        <textarea id="wishNotesInput" class="form-textarea" placeholder="Размер, цвет, пожелания..." rows="2"></textarea>
+                    </div>
+                    
+                    <button type="button" id="wishSubmitBtn" class="primary-btn submit-btn">
+                        <span class="btn-icon">➕</span>
+                        <span>Добавить в вишлист</span>
+                    </button>
+                    
+                    <div id="wishSuccessMessage" class="success-message">
+                        <span class="success-icon">💝</span>
+                        <span>Желание добавлено!</span>
+                    </div>
+                </div>
+                
+                <div class="wish-items-container">
+                    <div id="wishListResult" class="wish-list">
+                        <div class="empty-wishlist">
+                            <span class="empty-icon">🎁</span>
+                            <p>Пока нет желаний</p>
+                            <p class="small muted">Добавь первое желание выше</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="wishlist-actions">
+                    <button type="button" id="clearWishesBtn" class="ghost-btn" style="display: none;">
+                        <span class="btn-icon">🗑️</span>
+                        <span>Очистить всё</span>
+                    </button>
+                    <button type="button" id="exportWishesBtn" class="export-btn" style="display: none;">
+                        <span class="btn-icon">📤</span>
+                        <span>Отправить мне</span>
+                    </button>
+                </div>
+                <div id="exportResult"></div>
+            </div>
+
+            <!-- 7. АНКЕТА (ИСПРАВЛЕННАЯ) -->
+            <div class="card glass-card questionnaire-card">
+                <h2>📝 Анкета</h2>
+                <p class="card-subtitle">Расскажи о себе, чтобы я знал всё</p>
+                
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-label">Заполнено</span>
+                        <span class="progress-percent" id="staticProgressText">0%</span>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar">
+                            <div id="staticProgressFill" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="questions-container">
+                    <!-- 1. Цвета в одежде -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">01</span>
+                            <h4>🎨 Любимые цвета</h4>
+                        </div>
+                        <textarea id="q1" class="question-input" placeholder="Например: пастельные, черный, бежевый..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 2. Стиль одежды -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">02</span>
+                            <h4>👗 Любимый стиль</h4>
+                        </div>
+                        <textarea id="q2" class="question-input" placeholder="Например: casual, платья, джинсы..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 3. Бренды -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">03</span>
+                            <h4>🏷️ Любимые бренды</h4>
+                        </div>
+                        <textarea id="q3" class="question-input" placeholder="Zara, Reserved, Nike..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 4. Косметика -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">04</span>
+                            <h4>💄 Косметика</h4>
+                        </div>
+                        <textarea id="q4" class="question-input" placeholder="Помады, тональники, корейская косметика..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 5. Парфюм -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">05</span>
+                            <h4>🌸 Парфюм</h4>
+                        </div>
+                        <textarea id="q5" class="question-input" placeholder="Сладкие, цветочные, свежие..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 6. Украшения -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">06</span>
+                            <h4>💍 Украшения</h4>
+                        </div>
+                        <textarea id="q6" class="question-input" placeholder="Серебро, золото, серьги, кольца..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 7. Декор для дома -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">07</span>
+                            <h4>🏠 Декор для дома</h4>
+                        </div>
+                        <textarea id="q7" class="question-input" placeholder="Свечи, пледы, растения..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 8. Книги -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">08</span>
+                            <h4>📚 Книги</h4>
+                        </div>
+                        <textarea id="q8" class="question-input" placeholder="Романы, фэнтези, детективы..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 9. Музыка -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">09</span>
+                            <h4>🎵 Музыка</h4>
+                        </div>
+                        <textarea id="q9" class="question-input" placeholder="Поп, рок, русский рэп..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 10. Фильмы -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">10</span>
+                            <h4>🎬 Кино</h4>
+                        </div>
+                        <textarea id="q10" class="question-input" placeholder="Комедии, мелодрамы, дорамы..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 11. Хобби -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">11</span>
+                            <h4>🎯 Хобби</h4>
+                        </div>
+                        <textarea id="q11" class="question-input" placeholder="Рисование, спорт, фото..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 12. Еда -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">12</span>
+                            <h4>🍽️ Любимая еда</h4>
+                        </div>
+                        <textarea id="q12" class="question-input" placeholder="Суши, шоколад, фрукты..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 13. Путешествия -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">13</span>
+                            <h4>✈️ Путешествия</h4>
+                        </div>
+                        <textarea id="q13" class="question-input" placeholder="Море, горы, Европа..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 14. Подарки -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">14</span>
+                            <h4>🎁 Подарки</h4>
+                        </div>
+                        <textarea id="q14" class="question-input" placeholder="Сюрпризы, практичность, эмоции..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 15. Цветы -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">15</span>
+                            <h4>💐 Цветы</h4>
+                        </div>
+                        <textarea id="q15" class="question-input" placeholder="Розы, пионы, тюльпаны..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 16. Размеры -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">16</span>
+                            <h4>📏 Размеры</h4>
+                        </div>
+                        <textarea id="q16" class="question-input" placeholder="M/42, 37, 17..." rows="2"></textarea>
+                    </div>
+                    
+                    <!-- 17. Аллергии -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">17</span>
+                            <h4>⚠️ Аллергии</h4>
+                        </div>
+                        <textarea id="q17" class="question-input" placeholder="Аллергия на шерсть, орехи..." rows="2"></textarea>
+                    </div>
+                </div>
+                
+                <div class="questionnaire-actions">
+                    <button type="button" id="staticSaveBtn" class="primary-btn" title="Сохранит ответы и отправит их мне в Telegram">
+                        <span class="btn-icon">📤</span>
+                        <span>Отправить мне</span>
+                    </button>
+                    <button type="button" id="staticDashboardBtn" class="dashboard-btn">
+                        <span class="btn-icon">📊</span>
+                        <span>Статистика</span>
+                    </button>
+                    <button type="button" id="staticResetBtn" class="secondary-btn">
+                        <span class="btn-icon">🔄</span>
+                        <span>Сбросить</span>
+                    </button>
+                </div>
+                
+                <div id="staticNotification" class="notification-toast"></div>
+            </div>
+
+            <!-- 8. ГЛАВНЫЙ ПОДАРОК -->
+            <div class="card glass-card gift-card">
+                <div class="gift-ribbon">🎁 Главный подарок</div>
+                <h2 class="gift-title">💋 Увеличение губ</h2>
+                <p class="card-subtitle">То, о чём ты мечтала. Дарю с любовью ❤️</p>
+                
+                <div class="gift-icon-container">
+                    <span class="gift-icon">💝</span>
+                </div>
+                
+                <button id="mainGiftBtn" class="primary-btn gift-btn">
+                    <span class="btn-icon">🎁</span>
+                    <span>Забрать подарок</span>
+                </button>
+                <p class="small muted">Нажми, и я сразу получу уведомление</p>
+            </div>
+        </div>
+
+        <!-- ФУТЕР -->
+        <footer class="footer glass-footer">
+            <p>Сделано с <span class="heart">❤️</span> специально для тебя</p>
+            <p class="small muted">Ты — самое лучшее, что 	со мной случилось</p>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+    <script src="wishlist.js"></script>
+    <script src="questionnaire.js"></script>
+</body>
+</html>
